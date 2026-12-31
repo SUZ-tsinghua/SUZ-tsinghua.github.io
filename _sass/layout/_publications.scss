@@ -1,290 +1,160 @@
 /* ==========================================================================
-   PUBLICATIONS
+   PUBLICATIONS: a card each, with the clip beside the text and the BibTeX folding out below both
    ========================================================================== */
 
 @use "../themes" as *;
+@use "../mixins" as *;
 
-.publication-layout {
-  display: flex;
-  align-items: flex-start;
-  gap: 2rem;
-  margin-bottom: 1.5rem;
-  padding: 1.5rem 1.25rem;
-  background: var(--global-surface-color);
-  border: 1px solid var(--global-border-color-soft);
-  border-radius: 12px;
-  box-shadow: var(--global-shadow-sm);
-  transition: $global-transition;
+.publication-category {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 21px;
+}
 
-  &:hover {
-    border-color: var(--global-border-color);
-    box-shadow: var(--global-shadow-md);
-    transform: translateY(-2px);
+.publication {
+  margin-top: 24px;
+  padding: $card-padding;
+  background: var(--bg-secondary);
+  @include rounded($radius-large);
+  @include enter(1);
+
+  + .publication {
+    @include enter(2);
   }
 
-  h2 {
-    margin-top: 0.25rem;
-    margin-bottom: 0.5rem;
-    font-size: 1.15rem;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-    font-weight: 700;
-    text-transform: none;
-    color: var(--global-text-color);
-    padding-bottom: 0;
-    border-bottom: none;
-    display: block;
+  @include breakpoint($medium) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
 
-    &::before {
-      display: none;
-    }
+  h3 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    text-wrap: pretty;
   }
 
   p {
-    margin-bottom: 0.25rem;
-    font-size: 0.92rem;
-    line-height: 1.55;
-    color: var(--global-text-color);
-
-    i {
-      color: var(--global-text-color-light);
-    }
+    margin: 0;
+    font-size: 14px;
   }
 }
 
-.publication-content {
-  flex: 1;
-  min-width: 0;
+.publication-category + .publication {
+  margin-top: 32px;
 }
 
-/* Award / honor badge */
-.publication-layout .publication-award {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0.2rem 0 0.4rem;
-  padding: 0.22rem 0.65rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0.005em;
-  color: #92400e;
-  background: #fef3c7;
-  border: 1px solid #fcd34d;
-  border-radius: 999px;
-
-  i {
-    color: #b45309;
-    font-size: 0.85em;
-  }
-}
-
-html[data-theme="dark"] .publication-layout .publication-award {
-  color: #fcd34d;
-  background: rgba(251, 191, 36, 0.12);
-  border-color: rgba(251, 191, 36, 0.32);
-
-  i {
-    color: #fbbf24;
-  }
-}
-
-.publication-video {
-  flex-shrink: 0;
-  width: 280px;
-  max-width: 280px;
-  margin-top: 0.25rem;
-}
-
-.publication-video-content {
-  display: block;
+.publication__video {
   width: 100%;
-  height: auto;
-  border-radius: 10px;
-  box-shadow: var(--global-shadow-md);
-  transition: $global-transition;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--bg-hover); // until the clip has loaded
+  @include rounded($radius-large - $card-padding);
+  outline: 1px solid var(--ring);
+  outline-offset: -1px;
 }
 
-.publication-layout:hover .publication-video-content {
-  box-shadow: var(--global-shadow-lg);
-  transform: scale(1.01);
+.publication__text {
+  padding: 22px 6px 10px;
+
+  @include breakpoint($medium) {
+    padding: 12px 22px 12px 36px;
+  }
 }
 
-/* Publication buttons styling */
-.publication-buttons {
+.publication__authors {
+  color: var(--text-secondary);
+
+  strong {
+    color: var(--text);
+  }
+}
+
+.publication .publication__venue {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.publication__award {
+  color: var(--highlight);
+  font-weight: 500;
+
+  i {
+    margin-right: 0.4em;
+  }
+}
+
+.publication__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 1rem;
-}
+  gap: 8px;
+  margin-top: 18px;
 
-.publication-buttons .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  border-radius: 999px;
-  border: 1px solid transparent;
+  a,
+  button {
+    @include button(var(--bg-raised));
+    height: 32px;
+    padding: 0 12px;
+    font-size: 13px;
+
+    @include breakpoint($medium) {
+      padding: 0 14px;
+    }
+  }
+
+  .is-primary {
+    @include button-primary;
+  }
 
   i {
-    font-size: 0.85em;
+    font-size: 0.7em;
+    transition: transform 0.35s $ease;
+  }
+
+  [aria-expanded="true"] i {
+    transform: rotate(180deg);
   }
 }
 
-.publication-buttons .btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 12px rgba(15, 23, 42, 0.12);
-}
+/* The row grows from nothing to the height of its content */
+.bibtex {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition: grid-template-rows 0.35s $ease, opacity 0.35s $ease, visibility 0.35s;
 
-.publication-buttons .btn--primary {
-  background-color: var(--global-accent-color);
-  color: #fff;
-}
-.publication-buttons .btn--primary:hover {
-  background-color: var(--global-accent-color-hover);
-}
-
-.publication-buttons .btn--info {
-  background-color: transparent;
-  color: var(--global-text-color) !important;
-  border-color: var(--global-dark-border-color);
-}
-.publication-buttons .btn--info:hover {
-  background-color: var(--global-bg-color-subtle);
-  border-color: var(--global-accent-color);
-  color: var(--global-accent-color) !important;
-}
-
-.publication-buttons .btn--success {
-  background-color: #047857;
-  color: #fff;
-}
-.publication-buttons .btn--success:hover {
-  background-color: #065f46;
-}
-
-.publication-buttons .btn--warning {
-  background-color: #1f2937;
-  color: #fff;
-}
-.publication-buttons .btn--warning:hover {
-  background-color: #0f172a;
-}
-
-.publication-buttons .btn--danger {
-  background-color: #b91c1c;
-  color: #fff;
-}
-.publication-buttons .btn--danger:hover {
-  background-color: #991b1b;
-}
-
-html[data-theme="dark"] {
-  .publication-buttons .btn--primary {
-    color: #0b1220;
-    font-weight: 600;
-  }
-  .publication-buttons .btn--warning {
-    background-color: #334155;
-    color: #e2e8f0;
-  }
-  .publication-buttons .btn--warning:hover {
-    background-color: #475569;
-  }
-  .publication-buttons .btn:hover {
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+  &.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
   }
 }
 
-/* BibTeX content styling */
-.bibtex-content {
-  margin-top: 1rem;
-  border: 1px solid var(--global-border-color);
-  border-radius: 10px;
-  background-color: var(--global-code-background-color);
+.bibtex__panel {
+  position: relative;
+  min-width: 0;
   overflow: hidden;
 }
 
-.bibtex-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.6rem 1rem;
-  background-color: var(--global-bg-color-subtle);
-  border-bottom: 1px solid var(--global-border-color-soft);
-  font-weight: 600;
-  font-size: 0.85rem;
-  letter-spacing: 0.02em;
-  color: var(--global-text-color-light);
-  text-transform: uppercase;
-}
-
-.bibtex-copy {
-  background: var(--global-surface-color);
-  border: 1px solid var(--global-dark-border-color);
-  border-radius: 6px;
-  padding: 0.3rem 0.7rem;
-  font-size: 0.75rem;
-  cursor: pointer;
-  color: var(--global-text-color);
-  transition: $global-transition;
-  font-family: $sans-serif;
-
-  &:hover {
-    background-color: var(--global-accent-color);
-    border-color: var(--global-accent-color);
-    color: #fff;
-  }
-
-  &.is-copied {
-    background-color: #28a745;
-    color: #fff;
-  }
-}
-
-html[data-theme="dark"] .bibtex-copy:hover:not(.is-copied) {
-  color: #0b1220;
-}
-
-.bibtex-text {
-  margin: 0;
-  padding: 1rem;
-  background-color: var(--global-code-background-color);
-  font-family: $monospace;
-  font-size: 0.82rem;
-  line-height: 1.55;
-  color: var(--global-code-text-color);
+.bibtex__text {
+  margin: $card-padding 0 0;
+  padding-right: 96px; // clear of the copy button
+  font-size: 12.5px;
+  line-height: 1.65;
   white-space: pre-wrap;
-  word-wrap: break-word;
-  max-height: 320px;
-  overflow-y: auto;
+  overflow-wrap: anywhere;
+  background: var(--bg-raised);
+  @include rounded($radius-large - $card-padding);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .publication-layout {
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1.1rem;
-  }
-
-  .publication-video {
-    width: 100%;
-    max-width: 320px;
-    align-self: center;
-  }
-
-  .publication-buttons {
-    justify-content: flex-start;
-  }
-
-  .publication-buttons .btn {
-    flex: 0 1 auto;
-    min-width: 0;
-    justify-content: center;
-  }
+.bibtex__copy {
+  @include button(var(--bg-secondary));
+  position: absolute;
+  top: $card-padding + 12px;
+  right: 12px;
+  height: 30px;
+  padding: 0 14px;
+  font-size: 13px;
 }

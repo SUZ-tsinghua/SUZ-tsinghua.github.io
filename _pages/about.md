@@ -1,15 +1,24 @@
 ---
+layout: default
 permalink: /
 title: "Hi, I'm Zhi 👋"
 ---
 
-<p class="about-lead">
-I'm Zhi Su (苏智), a fourth-year undergraduate in the <a href="https://iiis.tsinghua.edu.cn/en/Yao_Class/About_Yao_Class.htm">Yao Class</a> at Tsinghua University, researching humanoid robots and embodied AI under Prof. <a href="https://jxwuyi.weebly.com/">Yi Wu</a>.
-</p>
+<section class="hero">
+<div class="hero__text" markdown="1">
 
-From March to August 2025, I was a visiting student at UC Berkeley, where I was honored to work with Prof. [Koushil Sreenath](https://hybrid-robotics.berkeley.edu/koushil/) and Prof. [S. Shankar Sastry](https://people.eecs.berkeley.edu/~sastry/).
+# {{ page.title }}
 
-I will be joining **UC Berkeley** as a PhD student, advised by Prof. [S. Shankar Sastry](https://people.eecs.berkeley.edu/~sastry/), starting **Fall 2026**.
+I'm Zhi Su (苏智), a first-year PhD student at **UC&nbsp;Berkeley**, advised by Prof. [S. Shankar Sastry](https://people.eecs.berkeley.edu/~sastry/). I&nbsp;work on humanoid robots and embodied AI.
+{: .hero__lead}
+
+I received my bachelor's degree from the [Yao Class](https://iiis.tsinghua.edu.cn/en/Yao_Class/About_Yao_Class.htm) at Tsinghua University in 2026, where I was advised by Prof. [Yi Wu](https://jxwuyi.weebly.com/). From March to August 2025, I was a visiting student at UC Berkeley, where I was honored to work with Prof. [Koushil Sreenath](https://hybrid-robotics.berkeley.edu/koushil/) and Prof. [S.&nbsp;Shankar Sastry](https://people.eecs.berkeley.edu/~sastry/).
+
+{% include contact.html %}
+
+</div>
+<img class="hero__photo" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="{{ site.author.name }} in front of the Campanile at UC Berkeley" width="800" height="800" fetchpriority="high">
+</section>
 
 ## News
 

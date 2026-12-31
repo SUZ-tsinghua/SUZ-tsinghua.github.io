@@ -1,31 +1,32 @@
 /* ==========================================================================
    LIGHT THEME (default)
+   Colours are named by their job. The accent is the blue of the sky in the photo, the greys carry a trace of it,
+   and every text colour has a contrast of at least 4.5:1 on what it sits on.
    ========================================================================== */
 
 :root {
-    --global-base-color                 : #64748b;
-    --global-bg-color                   : #fdfcfa;
-    --global-bg-color-subtle            : #f7f5f0;
-    --global-surface-color              : #ffffff;
-    --global-footer-bg-color            : #f5f3ee;
-    --global-border-color               : #e2e8f0;
-    --global-border-color-soft          : rgba(15, 23, 42, 0.06);
-    --global-dark-border-color          : #cbd5e1;
-    --global-code-background-color      : #f5f3ee;
-    --global-code-text-color            : #0f172a;
-    --global-fig-caption-color          : #64748b;
-    --global-link-color                 : #0f766e;
-    --global-link-color-hover           : #0b5f59;
-    --global-link-color-visited         : #134e4a;
-    --global-masthead-link-color        : #1f2937;
-    --global-masthead-link-color-hover  : #0f766e;
-    --global-text-color                 : #1f2937;
-    --global-text-color-light           : #64748b;
-    --global-thead-color                : #e2e8f0;
-    --global-accent-color               : #0f766e;
-    --global-accent-color-hover         : #0b5f59;
-    --global-shadow-sm                  : 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.03);
-    --global-shadow-md                  : 0 4px 12px rgba(15, 23, 42, 0.06), 0 2px 4px rgba(15, 23, 42, 0.04);
-    --global-shadow-lg                  : 0 10px 30px rgba(15, 23, 42, 0.08), 0 4px 8px rgba(15, 23, 42, 0.05);
-    --global-masthead-bg-color          : rgba(253, 252, 250, 0.82);
+  color-scheme: light;
+
+  /* surfaces */
+  --bg               : #ffffff;
+  --bg-secondary     : #f4f6f9; // cards, and buttons on the page
+  --bg-raised        : #ffffff; // buttons and panels on a card
+  --bg-hover         : #e6eaf0;
+  --bg-pressed       : #d9dfe7;
+  --masthead-bg      : rgba(255, 255, 255, 0.8);
+
+  /* text */
+  --text             : #1b1d22;
+  --text-secondary   : #626772;
+  --highlight        : #a8480c; // awards
+
+  /* the main button and focus rings, nothing else */
+  --accent           : #256bcb;
+  --accent-hover     : #1f5fb8;
+  --accent-pressed   : #194f9c;
+
+  /* lines and shadows */
+  --border           : #d5dae2;
+  --ring             : rgba(20, 40, 80, 0.1); // hairline around photos and clips
+  --photo-shadow     : 0 28px 64px -24px rgba(24, 66, 130, 0.45);
 }

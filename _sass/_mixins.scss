@@ -3,15 +3,75 @@
    ========================================================================== */
 
 @use "sass:math";
-
-@mixin tab-focus {
-  outline: 5px auto #fbbf24;
-  outline-offset: -2px;
-}
+@use "themes" as *;
 
 /* Styles for viewports at least $width wide. In em, so the query follows the browser font size. */
 @mixin breakpoint($width) {
   @media (min-width: math.div($width, 16px) * 1em) {
     @content;
+  }
+}
+
+/* The centred column that the masthead, the content and the footer share */
+@mixin content-column {
+  width: 100%;
+  max-width: $content-width + 2 * $gutter;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $gutter;
+  padding-right: $gutter;
+}
+
+/* Capsule button. $bg is one step away from what the button sits on. */
+@mixin button($bg) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  height: 36px;
+  padding: 0 16px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  background: $bg;
+  border-radius: 999px;
+  transition: background-color 0.25s $ease, transform 0.25s $ease;
+
+  &:hover {
+    background: var(--bg-hover);
+  }
+
+  &:active {
+    background: var(--bg-pressed);
+    transform: scale(0.97);
+  }
+}
+
+@mixin button-primary {
+  color: #fff;
+  background: var(--accent);
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+
+  &:active {
+    background: var(--accent-pressed);
+  }
+}
+
+/* On load the element fades in while rising a little, $step places after the first one */
+@mixin enter($step: 0) {
+  animation: enter 0.6s $ease #{$step * 50ms} backwards;
+}
+
+/* Continuous corners like those of Apple's icons, where the browser can draw them */
+@mixin rounded($radius) {
+  border-radius: $radius;
+
+  @supports (corner-shape: squircle) {
+    border-radius: $radius * 1.4;
+    corner-shape: squircle;
   }
 }

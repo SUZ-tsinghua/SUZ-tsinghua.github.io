@@ -3,7 +3,7 @@ locale: "en-US"
 url: https://suz-tsinghua.github.io
 timezone: Etc/UTC
 
-# Shown in the sidebar on every page
+# Photo and contact links; the links are on the home page and in the footer of the other pages
 author:
   name: "Zhi Su"
   avatar: "avatar.jpg" # in /images/

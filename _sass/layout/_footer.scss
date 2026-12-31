@@ -2,28 +2,34 @@
    FOOTER
    ========================================================================== */
 
-@use "../themes" as *;
 @use "../mixins" as *;
 
 .page__footer {
   /* pushed to the bottom of the window when the content is shorter than it */
   margin-top: auto;
-  background-color: var(--global-footer-bg-color);
-  color: var(--global-text-color-light);
-  border-top: 1px solid var(--global-border-color-soft);
-  animation: intro 0.3s both;
-  animation-delay: 0.45s;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  font-size: 12px;
 }
 
-.page__footer-copyright {
-  margin: 1em auto 0;
-  padding: 0 1em 1em;
-  font-family: $sans-serif;
-  font-size: $type-size-7;
-  opacity: 0.75;
-  line-height: 1.6;
+.page__footer-row {
+  @include content-column;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 18px;
+  padding-bottom: 18px;
 
-  @include breakpoint($x-large) {
-    max-width: $x-large;
+  .contact {
+    gap: 4px 20px;
+  }
+
+  .contact a {
+    transition: color 0.25s;
+
+    &:hover {
+      color: var(--text);
+    }
   }
 }

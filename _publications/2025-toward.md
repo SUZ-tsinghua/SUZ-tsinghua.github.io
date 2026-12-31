@@ -1,7 +1,7 @@
 ---
 title: "Toward Real-World Cooperative and Competitive Soccer with Quadrupedal Robot Teams"
 category: lead
-authors: "<strong>Zhi Su*</strong>, Yuman Gao*, Emily Lukas, Yunfei Li, Jiaze Cai, Faris Tulbah, Fei Gao, Chao Yu, Zhongyu Li, Yi Wu, Koushil Sreenath"
+authors: "<strong>Zhi Su*</strong>, Yuman Gao*, Emily Lukas*, Yunfei Li, Jiaze Cai, Faris Tulbah, Fei Gao, Chao Yu, Zhongyu Li, Yi Wu, Koushil Sreenath"
 date: 2025-09-27
 venue: 'CoRL'
 paperurl: 'https://arxiv.org/abs/2505.13834'

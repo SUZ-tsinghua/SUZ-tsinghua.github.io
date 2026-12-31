@@ -1,31 +1,26 @@
 /* ==========================================================================
-   DARK THEME
+   DARK THEME: dark greys rather than black, each surface a little lighter than the one below it
    ========================================================================== */
 
 html[data-theme="dark"] {
-    --global-base-color                 : #0b1220;
-    --global-bg-color                   : #0b1220;
-    --global-bg-color-subtle            : #111a2c;
-    --global-surface-color              : #111a2c;
-    --global-footer-bg-color            : #111a2c;
-    --global-border-color               : rgba(226, 232, 240, 0.12);
-    --global-border-color-soft          : rgba(226, 232, 240, 0.08);
-    --global-dark-border-color          : rgba(226, 232, 240, 0.22);
-    --global-code-background-color      : #1a2339;
-    --global-code-text-color            : #cbd5e1;
-    --global-fig-caption-color          : #94a3b8;
-    --global-link-color                 : #5eead4;
-    --global-link-color-hover           : #99f6e4;
-    --global-link-color-visited         : #2dd4bf;
-    --global-masthead-link-color        : #e2e8f0;
-    --global-masthead-link-color-hover  : #5eead4;
-    --global-text-color                 : #e2e8f0;
-    --global-text-color-light           : #94a3b8;
-    --global-thead-color                : #1a2339;
-    --global-accent-color               : #5eead4;
-    --global-accent-color-hover         : #99f6e4;
-    --global-shadow-sm                  : 0 1px 2px rgba(0, 0, 0, 0.4);
-    --global-shadow-md                  : 0 4px 12px rgba(0, 0, 0, 0.35), 0 2px 4px rgba(0, 0, 0, 0.25);
-    --global-shadow-lg                  : 0 10px 30px rgba(0, 0, 0, 0.45), 0 4px 8px rgba(0, 0, 0, 0.3);
-    --global-masthead-bg-color          : rgba(11, 18, 32, 0.82);
+  color-scheme: dark;
+
+  --bg               : #111317;
+  --bg-secondary     : #1b1e24;
+  --bg-raised        : #2b2f37;
+  --bg-hover         : #383d47;
+  --bg-pressed       : #434955;
+  --masthead-bg      : rgba(17, 19, 23, 0.8);
+
+  --text             : #f2f4f7;
+  --text-secondary   : #a0a5b0;
+  --highlight        : #eb9a5e;
+
+  --accent           : #3672c4;
+  --accent-hover     : #2f67b3;
+  --accent-pressed   : #285a9e;
+
+  --border           : #333842;
+  --ring             : rgba(255, 255, 255, 0.1);
+  --photo-shadow     : none;
 }

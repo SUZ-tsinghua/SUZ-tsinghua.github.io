@@ -1,0 +1,123 @@
+/* ==========================================================================
+   HOME: introduction beside the photo, then the news
+   ========================================================================== */
+
+@use "../themes" as *;
+@use "../mixins" as *;
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  @include breakpoint($medium) {
+    display: grid;
+    grid-template-columns: 1fr 38%;
+    gap: 64px;
+    align-items: center;
+  }
+
+  h1 {
+    margin-bottom: 0.4em;
+    font-size: clamp(44px, 7vw, 64px);
+  }
+
+  /* the second paragraph steps back behind the lead */
+  p:not(.hero__lead) {
+    color: var(--text-secondary);
+
+    a {
+      color: var(--text);
+    }
+  }
+
+  .contact {
+    margin-top: 28px;
+  }
+
+  .hero__text > * {
+    @for $i from 1 through 4 {
+      &:nth-child(#{$i}) {
+        @include enter($i - 1);
+      }
+    }
+  }
+
+  .contact a {
+    @include button(var(--bg-secondary));
+  }
+
+  .contact li:first-child a {
+    @include button-primary;
+  }
+}
+
+.hero__lead {
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+
+  @include breakpoint($medium) {
+    font-size: 24px;
+  }
+}
+
+.hero__photo {
+  /* above the text on narrow screens */
+  order: -1;
+  width: 180px;
+  @include rounded($radius-large);
+  outline: 1px solid var(--ring);
+  outline-offset: -1px;
+  box-shadow: var(--photo-shadow);
+  @include enter(2);
+
+  @include breakpoint($medium) {
+    order: 0;
+    width: 100%;
+  }
+}
+
+.hero + h2 {
+  margin-top: 88px;
+  @include enter(4);
+
+  @include breakpoint($medium) {
+    margin-top: 120px;
+  }
+}
+
+.news-list {
+  margin: 28px 0 0;
+  padding: 8px 24px;
+  list-style: none;
+  background: var(--bg-secondary);
+  @include rounded($radius-large);
+  @include enter(5);
+
+  @include breakpoint($medium) {
+    padding: 12px 36px;
+  }
+
+  li {
+    margin: 0;
+    padding: 20px 0;
+
+    + li {
+      border-top: 1px solid var(--border);
+    }
+
+    @include breakpoint($medium) {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+    }
+  }
+
+  /* the date */
+  em {
+    display: block;
+    color: var(--text-secondary);
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+  }
+}

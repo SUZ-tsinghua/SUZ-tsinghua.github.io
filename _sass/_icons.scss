@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ICONS: the few Font Awesome 6 and Academicons glyphs the site uses
+   ICONS: the few Font Awesome 6 glyphs the site uses
    ========================================================================== */
 
 @font-face {
@@ -18,18 +18,8 @@
   src: url("../webfonts/fa-brands-400.woff2") format("woff2");
 }
 
-@font-face {
-  font-family: "Academicons";
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url("../fonts/academicons.ttf") format("truetype");
-}
-
 .fas,
-.fa-solid,
-.fab,
-.ai {
+.fab {
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
   display: inline-block;
@@ -39,8 +29,7 @@
   text-rendering: auto;
 }
 
-.fas,
-.fa-solid {
+.fas {
   font-family: "Font Awesome 6 Free";
   font-weight: 900;
 }
@@ -50,32 +39,14 @@
   font-weight: 400;
 }
 
-.ai {
-  font-family: "Academicons";
-  font-weight: 400;
-}
-
-/* fixed width, so that icons line up in a list */
-.fa-fw,
-.ai-fw {
-  text-align: center;
-  width: 1.25em;
-}
-
 $icons: (
   "fa-award": "\f559",
-  "fa-check": "\f00c",
-  "fa-copy": "\f0c5",
+  "fa-chevron-down": "\f078",
+  "fa-circle-half-stroke": "\f042",
   "fa-envelope": "\f0e0",
-  "fa-file-pdf": "\f1c1",
   "fa-github": "\f09b",
-  "fa-globe": "\f0ac",
-  "fa-moon": "\f186",
-  "fa-play": "\f04b",
-  "fa-quote-left": "\f10d",
-  "fa-sun": "\f185",
+  "fa-graduation-cap": "\f19d",
   "fa-x-twitter": "\e61b",
-  "ai-google-scholar": "\e9d4",
 );
 
 @each $name, $glyph in $icons {

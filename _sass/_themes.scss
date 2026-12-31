@@ -2,23 +2,18 @@
    SHARED SETTINGS
    ========================================================================== */
 
-/* Typefaces */
-$serif                      : "Newsreader", "Source Serif Pro", Georgia, Times, serif;
-$sans-serif                 : "Inter", -apple-system, BlinkMacSystemFont, ".SFNSText-Regular", "San Francisco", "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
-$monospace                  : "JetBrains Mono", "SF Mono", Monaco, Consolas, "Lucida Console", monospace;
+/* Typefaces: the visitor's system fonts (San Francisco on Apple devices), so nothing is downloaded */
+$sans-serif                 : -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$monospace                  : ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-/* Type scale */
-$type-size-4                : 1.25em;   // ~20px
-$type-size-5                : 1em;      // ~16px
-$type-size-6                : 0.75em;   // ~12px
-$type-size-7                : 0.6875em; // ~11px
-
-/* Breakpoints */
+/* Breakpoint: two columns from here up */
 $medium                     : 768px;
-$large                      : 925px;    // the sidebar moves beside the content
-$x-large                    : 1280px;
 
 /* Design tokens */
-$border-radius              : 8px;
-$global-transition          : all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-$masthead-height            : 4rem;     // the sidebar sticks just below the masthead, so the two must agree
+$content-width              : 980px;
+$gutter                     : 22px;     // space between the content and the window edge
+$masthead-height            : 48px;
+$radius-small               : 12px;
+$radius-large               : 28px;     // cards and the photo
+$card-padding               : 14px;     // around a clip in a card; the clip's radius is what remains of the card's
+$ease                       : cubic-bezier(0.28, 0.11, 0.32, 1);

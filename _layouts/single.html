@@ -2,9 +2,5 @@
 layout: default
 ---
 
-<article class="page">
-  <h1 class="page__title">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>
-  <div class="page__content">
-    {{ content }}
-  </div>
-</article>
+<h1>{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>
+{{ content }}

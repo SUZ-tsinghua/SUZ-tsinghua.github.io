@@ -1,6 +1,5 @@
 /* Theme: the stored choice wins, otherwise follow the OS preference */
 
-const themeIcon = document.getElementById("theme-icon");
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
 
 const setTheme = (dark) => {
@@ -9,8 +8,6 @@ const setTheme = (dark) => {
   } else {
     delete document.documentElement.dataset.theme;
   }
-  themeIcon.classList.toggle("fa-moon", dark);
-  themeIcon.classList.toggle("fa-sun", !dark);
 };
 
 const storedTheme = localStorage.getItem("theme");
@@ -23,18 +20,21 @@ prefersDark.addEventListener("change", (e) => {
 document.getElementById("theme-toggle").addEventListener("click", () => {
   const dark = document.documentElement.dataset.theme !== "dark";
   localStorage.setItem("theme", dark ? "dark" : "light");
-  setTheme(dark);
+  // cross-fades from one theme to the other where the browser supports it
+  if (document.startViewTransition) {
+    document.startViewTransition(() => setTheme(dark));
+  } else {
+    setTheme(dark);
+  }
 });
 
-/* Contact links: behind a button on narrow screens */
+/* Masthead: a hairline once the page has scrolled beneath it */
 
-const contactButton = document.querySelector(".author__contact");
-const contactLinks = document.querySelector(".author__urls");
+const masthead = document.querySelector(".masthead");
+const markStuck = () => masthead.classList.toggle("is-stuck", window.scrollY > 0);
 
-contactButton.addEventListener("click", () => {
-  const open = contactLinks.classList.toggle("is-open");
-  contactButton.setAttribute("aria-expanded", open);
-});
+markStuck();
+window.addEventListener("scroll", markStuck, { passive: true });
 
 /* BibTeX: toggle the citation block and copy it to the clipboard */
 
@@ -42,21 +42,15 @@ document.addEventListener("click", async (e) => {
   const toggle = e.target.closest("[data-bibtex-toggle]");
   if (toggle) {
     const block = document.getElementById(toggle.dataset.bibtexToggle);
-    block.hidden = !block.hidden;
+    toggle.setAttribute("aria-expanded", block.classList.toggle("is-open"));
     return;
   }
 
   const copy = e.target.closest("[data-bibtex-copy]");
-  if (copy && !copy.classList.contains("is-copied")) {
+  if (copy) {
     const block = document.getElementById(copy.dataset.bibtexCopy);
-    await navigator.clipboard.writeText(block.querySelector(".bibtex-text").textContent);
-
-    const label = copy.innerHTML;
-    copy.innerHTML = '<i class="fas fa-check"></i> Copied!';
-    copy.classList.add("is-copied");
-    setTimeout(() => {
-      copy.innerHTML = label;
-      copy.classList.remove("is-copied");
-    }, 2000);
+    await navigator.clipboard.writeText(block.querySelector(".bibtex__text").textContent);
+    copy.textContent = "Copied";
+    setTimeout(() => { copy.textContent = "Copy"; }, 2000);
   }
 });
